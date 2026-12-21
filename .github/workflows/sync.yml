@@ -9,6 +9,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - run: gh repo sync ${{ github.repository }} -b master
+      - run: gh api -X POST repos/${{ github.repository }}/merge-upstream -f branch=master
         env:
           GH_TOKEN: ${{ github.token }}
